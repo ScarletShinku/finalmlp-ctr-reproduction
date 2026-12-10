@@ -1,0 +1,7 @@
+ML_1MCTR train: 983836 rows, 568761 positive, 6033 users, 3125 items, time 956703932..1028553952
+ML_1MCTR dev: 5190 rows, 2651 positive, 239 users, 1914 items, time 1028568798..1037543464
+ML_1MCTR test: 5176 rows, 2874 positive, 256 users, 1869 items, time 1037550388..1046454590
+MINDCTR train: 58551048 rows, 2480957 positive, 267745 users, 8899 items, time 1573257602..1573775999
+MINDCTR dev: 4751084 rows, 203193 positive, 89469 users, 2780 items, time 1573776000..1573811187
+MINDCTR test: 4271433 rows, 162636 positive, 85046 users, 2356 items, time 1573811187..1573862381
+PASS: binary labels, complete item metadata, temporal splits, and no cold-start ids in dev/test

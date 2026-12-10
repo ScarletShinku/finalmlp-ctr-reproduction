@@ -1,0 +1,186 @@
+INFO:root:Namespace(model_name='FinalMLP', model_mode='CTR')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-10 15:20:09 ---------------------------------------------
+INFO:root:
+
+===================================================
+
+ Arguments                  | Values               
+
+===================================================
+
+ batch_size                 | 1024                
+
+ data_appendix              | _context101         
+
+ dataset                    | ML_1MCTR            
+
+ dropout                    | 0                   
+
+ early_stop                 | 3                   
+
+ emb_size                   | 64                  
+
+ epoch                      | 10                  
+
+ eval_batch_size            | 8192                
+
+ fs1_context                | c_hour_c,c_weekda...
+
+ fs2_context                | i_genre_c,i_title_c 
+
+ fs_hidden_units            | [256,64]            
+
+ gpu                        | 0                   
+
+ include_item_features      | 1                   
+
+ include_situation_features | 1                   
+
+ include_user_features      | 0                   
+
+ l2                         | 1e-06               
+
+ loss_n                     | BCE                 
+
+ lr                         | 0.005               
+
+ main_metric                | AUC                 
+
+ mlp1_batch_norm            | 1                   
+
+ mlp1_dropout               | 0.2                 
+
+ mlp1_hidden_activations    | ReLU                
+
+ mlp1_hidden_units          | [64]                
+
+ mlp2_batch_norm            | 1                   
+
+ mlp2_dropout               | 0.5                 
+
+ mlp2_hidden_activations    | ReLU                
+
+ mlp2_hidden_units          | [64,64]             
+
+ num_heads                  | 4                   
+
+ num_neg                    | 0                   
+
+ num_workers                | 0                   
+
+ optimizer                  | Adam                
+
+ random_seed                | 0                   
+
+ save_final_results         | 0                   
+
+ test_all                   | 0                   
+
+ topk                       | 5,10,20,50          
+
+ use_fs                     | 1                   
+
+===================================================
+INFO:root:Device: cuda
+INFO:root:Building array cache from data\ML_1MCTR\train.csv
+INFO:root:Building array cache from data\ML_1MCTR\dev.csv
+INFO:root:Building array cache from data\ML_1MCTR\test.csv
+INFO:root:train: 983836 rows, 568761 positive
+INFO:root:dev: 5190 rows, 2651 positive
+INFO:root:test: 5176 rows, 2874 positive
+INFO:root:Save corpus to data\ML_1MCTR\ContextReader_context101.pkl
+INFO:root:#params: 1299522
+INFO:root:FinalMLPCTR(
+  (loss_fn): BCELoss()
+  (embedding_dict): ModuleDict(
+    (i_genre_c): Embedding(298, 64)
+    (i_title_c): Embedding(3126, 64)
+    (c_day_f): Linear(in_features=1, out_features=64, bias=False)
+    (c_hour_c): Embedding(24, 64)
+    (c_period_c): Embedding(9, 64)
+    (c_weekday_c): Embedding(7, 64)
+    (user_id): Embedding(6035, 64)
+    (item_id): Embedding(3126, 64)
+  )
+  (mlp1): MLP_Block(
+    (mlp): Sequential(
+      (0): Linear(in_features=512, out_features=64, bias=True)
+      (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU()
+      (3): Dropout(p=0.2, inplace=False)
+    )
+  )
+  (mlp2): MLP_Block(
+    (mlp): Sequential(
+      (0): Linear(in_features=512, out_features=64, bias=True)
+      (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU()
+      (3): Dropout(p=0.5, inplace=False)
+      (4): Linear(in_features=64, out_features=64, bias=True)
+      (5): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (6): ReLU()
+      (7): Dropout(p=0.5, inplace=False)
+    )
+  )
+  (fs_module): FeatureSelection(
+    (fs1_ctx_emb): ModuleList(
+      (0): Embedding(24, 64)
+      (1): Embedding(7, 64)
+      (2): Embedding(9, 64)
+      (3): Linear(in_features=1, out_features=64, bias=True)
+    )
+    (fs2_ctx_emb): ModuleList(
+      (0): Embedding(298, 64)
+      (1): Embedding(3126, 64)
+    )
+    (fs1_gate): MLP_Block(
+      (mlp): Sequential(
+        (0): Linear(in_features=256, out_features=256, bias=True)
+        (1): ReLU()
+        (2): Linear(in_features=256, out_features=64, bias=True)
+        (3): ReLU()
+        (4): Linear(in_features=64, out_features=512, bias=True)
+        (5): Sigmoid()
+      )
+    )
+    (fs2_gate): MLP_Block(
+      (mlp): Sequential(
+        (0): Linear(in_features=128, out_features=256, bias=True)
+        (1): ReLU()
+        (2): Linear(in_features=256, out_features=64, bias=True)
+        (3): ReLU()
+        (4): Linear(in_features=64, out_features=512, bias=True)
+        (5): Sigmoid()
+      )
+    )
+  )
+  (fusion_module): InteractionAggregation(
+    (w_x): Linear(in_features=64, out_features=1, bias=True)
+    (w_y): Linear(in_features=64, out_features=1, bias=True)
+  )
+)
+INFO:root:Verified vectorized train batch against ReChorus collation
+INFO:root:Verified vectorized dev batch against ReChorus collation
+INFO:root:Verified vectorized test batch against ReChorus collation
+INFO:root:Test Before Training: (AUC:0.50093471, LOG_LOSS:0.69660747)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.5676 [10.7 s]	dev=(AUC:0.78038102, LOG_LOSS:0.56216198) [0.0 s] *
+INFO:root:Epoch 2     loss=0.5324 [7.6 s]	dev=(AUC:0.77932737, LOG_LOSS:0.56448585) [0.0 s]
+INFO:root:Epoch 3     loss=0.5224 [8.1 s]	dev=(AUC:0.77386910, LOG_LOSS:0.57056624) [0.0 s]
+INFO:root:Epoch 4     loss=0.5172 [7.5 s]	dev=(AUC:0.78218940, LOG_LOSS:0.56871903) [0.0 s] *
+INFO:root:Epoch 5     loss=0.5129 [7.8 s]	dev=(AUC:0.77947965, LOG_LOSS:0.56571352) [0.0 s]
+INFO:root:Epoch 6     loss=0.5077 [7.9 s]	dev=(AUC:0.77561656, LOG_LOSS:0.56828570) [0.0 s]
+INFO:root:Early stop at 6 based on dev result.
+INFO:root:
+
+Best Iter(dev)=    4	 dev=(AUC:0.78218940, LOG_LOSS:0.56871903) [49.7 s] 
+INFO:root:Load model from runs/ctr-seed0/ML_1MCTR-FinalMLP.pt
+INFO:root:
+
+Dev  After Training: (AUC:0.78218940, LOG_LOSS:0.56871903)
+INFO:root:
+
+Test After Training: (AUC:0.78951059, LOG_LOSS:0.54758090)
+INFO:root:
+
+--------------------------------------------- END: 2026-12-10 15:21:00 ---------------------------------------------

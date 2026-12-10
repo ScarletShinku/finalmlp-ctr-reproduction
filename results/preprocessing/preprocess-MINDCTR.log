@@ -1,0 +1,19 @@
+MINDlarge_train.zip SHA256 7e7da0ecc45db1d8769eebf92301675e7af443b0d5266ac12b6e102bb8399233
+MINDlarge_dev.zip SHA256 67b0437b48b6baee5655b6063a56d29edbcc92308fc0140555b0ae27263cf9e9
+5-core: 270,632 users, 10,324 items, 2,911,195 positive edges
+5-core: 269,595 users, 9,403 items, 2,903,922 positive edges
+5-core: 269,326 users, 9,377 items, 2,902,744 positive edges
+5-core: 269,314 users, 9,372 items, 2,902,676 positive edges
+5-core: 269,311 users, 9,372 items, 2,902,664 positive edges
+5-core: 269,311 users, 9,372 items, 2,902,664 positive edges
+Writing day 0: 125,835 impressions
+Writing day 1: 136,830 impressions
+Writing day 2: 298,287 impressions
+Writing day 3: 317,391 impressions
+Writing day 4: 303,626 impressions
+Writing day 5: 291,614 impressions
+Writing day 6: 248,235 impressions
+train: 58,551,048 rows, 2,480,957 positives
+dev: 4,751,084 rows, 203,193 positives
+test: 4,271,433 rows, 162,636 positives
+Item metadata: 9,372 found, 0 unknown

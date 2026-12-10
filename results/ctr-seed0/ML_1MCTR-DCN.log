@@ -1,0 +1,118 @@
+INFO:root:Namespace(model_name='DCN', model_mode='CTR')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-10 15:21:59 ---------------------------------------------
+INFO:root:
+
+==========================================
+
+ Arguments                  | Values      
+
+==========================================
+
+ batch_size                 | 1024       
+
+ cross_layer_num            | 1          
+
+ data_appendix              | _context101
+
+ dataset                    | ML_1MCTR   
+
+ dropout                    | 0          
+
+ early_stop                 | 3          
+
+ emb_size                   | 64         
+
+ epoch                      | 10         
+
+ eval_batch_size            | 8192       
+
+ gpu                        | 0          
+
+ include_item_features      | 1          
+
+ include_situation_features | 1          
+
+ include_user_features      | 0          
+
+ l2                         | 0.0001     
+
+ layers                     | [512,128]  
+
+ loss_n                     | BCE        
+
+ lr                         | 0.0005     
+
+ main_metric                | AUC        
+
+ num_neg                    | 0          
+
+ num_workers                | 0          
+
+ optimizer                  | Adam       
+
+ random_seed                | 0          
+
+ reg_weight                 | 0.5        
+
+ save_final_results         | 0          
+
+ test_all                   | 0          
+
+ topk                       | 5,10,20,50 
+
+==========================================
+INFO:root:Device: cuda
+INFO:root:train: 983836 rows, 568761 positive
+INFO:root:dev: 5190 rows, 2651 positive
+INFO:root:test: 5176 rows, 2874 positive
+INFO:root:Save corpus to data\ML_1MCTR\ContextReader_context101.pkl
+INFO:root:#params: 1139329
+INFO:root:DCNCTR(
+  (loss_fn): BCELoss()
+  (context_embedding): ModuleDict(
+    (i_genre_c): Embedding(298, 64)
+    (i_title_c): Embedding(3126, 64)
+    (c_day_f): Linear(in_features=1, out_features=64, bias=False)
+    (c_hour_c): Embedding(24, 64)
+    (c_period_c): Embedding(9, 64)
+    (c_weekday_c): Embedding(7, 64)
+    (user_id): Embedding(6035, 64)
+    (item_id): Embedding(3126, 64)
+  )
+  (cross_layer_w): ParameterList(  (0): Parameter containing: [torch.float32 of size 512 (cuda:0)])
+  (cross_layer_b): ParameterList(  (0): Parameter containing: [torch.float32 of size 512 (cuda:0)])
+  (deep_layers): MLP_Block(
+    (mlp): Sequential(
+      (0): Linear(in_features=512, out_features=512, bias=True)
+      (1): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU()
+      (3): Linear(in_features=512, out_features=128, bias=True)
+      (4): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): ReLU()
+    )
+  )
+  (predict_layer): Linear(in_features=640, out_features=1, bias=True)
+)
+INFO:root:Verified vectorized train batch against ReChorus collation
+INFO:root:Verified vectorized dev batch against ReChorus collation
+INFO:root:Verified vectorized test batch against ReChorus collation
+INFO:root:Test Before Training: (AUC:0.49866807, LOG_LOSS:8.94965363)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=9.5845 [6.5 s]	dev=(AUC:0.77150567, LOG_LOSS:0.69235253) [0.0 s] *
+INFO:root:Epoch 2     loss=6.1586 [4.4 s]	dev=(AUC:0.78219497, LOG_LOSS:0.78874415) [0.0 s] *
+INFO:root:Epoch 3     loss=3.5533 [4.6 s]	dev=(AUC:0.77387987, LOG_LOSS:0.62368464) [0.0 s]
+INFO:root:Epoch 4     loss=1.7877 [4.6 s]	dev=(AUC:0.77742346, LOG_LOSS:0.58477437) [0.0 s]
+INFO:root:Early stop at 4 based on dev result.
+INFO:root:
+
+Best Iter(dev)=    2	 dev=(AUC:0.78219497, LOG_LOSS:0.78874415) [20.2 s] 
+INFO:root:Load model from runs/ctr-seed0/ML_1MCTR-DCN.pt
+INFO:root:
+
+Dev  After Training: (AUC:0.78219497, LOG_LOSS:0.78874415)
+INFO:root:
+
+Test After Training: (AUC:0.77891589, LOG_LOSS:0.94447774)
+INFO:root:
+
+--------------------------------------------- END: 2026-12-10 15:22:20 ---------------------------------------------

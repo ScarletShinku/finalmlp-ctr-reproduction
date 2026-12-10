@@ -1,0 +1,17 @@
+/.venv/
+/.venv-cpu/
+/vendor/
+/archives/
+/data/
+/logs/
+/runs/
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.npy
+*.npz
+*.zip
+*.part

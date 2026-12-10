@@ -1,0 +1,152 @@
+Python 3.13.5, torch 2.6.0+cu124, pandas 2.3.3, numpy 2.3.3
+CUDA available: True
+vendor/ReChorus/src\models\context\DCNv2.py:100: SyntaxWarning: invalid escape sequence '\s'
+  x_{l+1} = \sum_{i=1}^K G_i(x_l)E_i(x_l)+x_l
+vendor/ReChorus/src\models\context\WideDeep.py:7: SyntaxWarning: invalid escape sequence '\&'
+  Wide {\&} Deep Learning for Recommender Systems, Cheng et al. 2016. The 1st workshop on deep learning for recommender systems.
+Namespace(model_name='DCN', model_mode='CTR')
+--------------------------------------------- BEGIN: 2026-12-10 15:21:59 ---------------------------------------------
+
+
+==========================================
+
+ Arguments                  | Values      
+
+==========================================
+
+ batch_size                 | 1024       
+
+ cross_layer_num            | 1          
+
+ data_appendix              | _context101
+
+ dataset                    | ML_1MCTR   
+
+ dropout                    | 0          
+
+ early_stop                 | 3          
+
+ emb_size                   | 64         
+
+ epoch                      | 10         
+
+ eval_batch_size            | 8192       
+
+ gpu                        | 0          
+
+ include_item_features      | 1          
+
+ include_situation_features | 1          
+
+ include_user_features      | 0          
+
+ l2                         | 0.0001     
+
+ layers                     | [512,128]  
+
+ loss_n                     | BCE        
+
+ lr                         | 0.0005     
+
+ main_metric                | AUC        
+
+ num_neg                    | 0          
+
+ num_workers                | 0          
+
+ optimizer                  | Adam       
+
+ random_seed                | 0          
+
+ reg_weight                 | 0.5        
+
+ save_final_results         | 0          
+
+ test_all                   | 0          
+
+ topk                       | 5,10,20,50 
+
+==========================================
+Device: cuda
+train: 983836 rows, 568761 positive
+dev: 5190 rows, 2651 positive
+test: 5176 rows, 2874 positive
+Save corpus to data\ML_1MCTR\ContextReader_context101.pkl
+#params: 1139329
+DCNCTR(
+  (loss_fn): BCELoss()
+  (context_embedding): ModuleDict(
+    (i_genre_c): Embedding(298, 64)
+    (i_title_c): Embedding(3126, 64)
+    (c_day_f): Linear(in_features=1, out_features=64, bias=False)
+    (c_hour_c): Embedding(24, 64)
+    (c_period_c): Embedding(9, 64)
+    (c_weekday_c): Embedding(7, 64)
+    (user_id): Embedding(6035, 64)
+    (item_id): Embedding(3126, 64)
+  )
+  (cross_layer_w): ParameterList(  (0): Parameter containing: [torch.float32 of size 512 (cuda:0)])
+  (cross_layer_b): ParameterList(  (0): Parameter containing: [torch.float32 of size 512 (cuda:0)])
+  (deep_layers): MLP_Block(
+    (mlp): Sequential(
+      (0): Linear(in_features=512, out_features=512, bias=True)
+      (1): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU()
+      (3): Linear(in_features=512, out_features=128, bias=True)
+      (4): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): ReLU()
+    )
+  )
+  (predict_layer): Linear(in_features=640, out_features=1, bias=True)
+)
+Verified vectorized train batch against ReChorus collation
+Verified vectorized dev batch against ReChorus collation
+Verified vectorized test batch against ReChorus collation
+Test Before Training: (AUC:0.49866807, LOG_LOSS:8.94965363)
+Optimizer: Adam
+
+Epoch 1  :   0%|                                                            | 0/961 [00:00<?, ?it/s]
+Epoch 1  :  15%|███████▍                                         | 146/961 [00:01<00:05, 145.06it/s]
+Epoch 1  :  36%|█████████████████▌                               | 344/961 [00:02<00:03, 176.00it/s]
+Epoch 1  :  59%|████████████████████████████▊                    | 564/961 [00:03<00:02, 195.84it/s]
+Epoch 1  :  80%|███████████████████████████████████████▏         | 769/961 [00:04<00:00, 198.98it/s]
+                                                                                                    
+Epoch 1     loss=9.5845 [6.5 s]	dev=(AUC:0.77150567, LOG_LOSS:0.69235253) [0.0 s] *
+
+Epoch 2  :   0%|                                                            | 0/961 [00:00<?, ?it/s]
+Epoch 2  :  22%|██████████▉                                      | 214/961 [00:01<00:03, 213.62it/s]
+Epoch 2  :  47%|██████████████████████▉                          | 451/961 [00:02<00:02, 227.21it/s]
+Epoch 2  :  71%|██████████████████████████████████▌              | 679/961 [00:03<00:01, 219.21it/s]
+Epoch 2  :  95%|██████████████████████████████████████████████▎  | 909/961 [00:04<00:00, 223.18it/s]
+                                                                                                    
+Epoch 2     loss=6.1586 [4.4 s]	dev=(AUC:0.78219497, LOG_LOSS:0.78874415) [0.0 s] *
+
+Epoch 3  :   0%|                                                            | 0/961 [00:00<?, ?it/s]
+Epoch 3  :  22%|██████████▌                                      | 208/961 [00:01<00:03, 207.34it/s]
+Epoch 3  :  44%|█████████████████████▌                           | 424/961 [00:02<00:02, 212.05it/s]
+Epoch 3  :  67%|████████████████████████████████▋                | 642/961 [00:03<00:01, 214.40it/s]
+Epoch 3  :  89%|███████████████████████████████████████████▋     | 857/961 [00:04<00:00, 213.45it/s]
+                                                                                                    
+Epoch 3     loss=3.5533 [4.6 s]	dev=(AUC:0.77387987, LOG_LOSS:0.62368464) [0.0 s]
+
+Epoch 4  :   0%|                                                            | 0/961 [00:00<?, ?it/s]
+Epoch 4  :  23%|███████████▍                                     | 224/961 [00:01<00:03, 223.87it/s]
+Epoch 4  :  47%|██████████████████████▊                          | 448/961 [00:02<00:02, 215.21it/s]
+Epoch 4  :  69%|█████████████████████████████████▊               | 664/961 [00:03<00:01, 211.54it/s]
+Epoch 4  :  91%|████████████████████████████████████████████▊    | 878/961 [00:04<00:00, 212.14it/s]
+                                                                                                    
+Epoch 4     loss=1.7877 [4.6 s]	dev=(AUC:0.77742346, LOG_LOSS:0.58477437) [0.0 s]
+Early stop at 4 based on dev result.
+
+
+Best Iter(dev)=    2	 dev=(AUC:0.78219497, LOG_LOSS:0.78874415) [20.2 s] 
+Load model from runs/ctr-seed0/ML_1MCTR-DCN.pt
+
+
+Dev  After Training: (AUC:0.78219497, LOG_LOSS:0.78874415)
+
+
+Test After Training: (AUC:0.77891589, LOG_LOSS:0.94447774)
+
+
+--------------------------------------------- END: 2026-12-10 15:22:20 ---------------------------------------------

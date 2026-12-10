@@ -1,0 +1,190 @@
+Python 3.13.5, torch 2.6.0+cu124, pandas 2.3.3, numpy 2.3.3
+CUDA available: True
+vendor/ReChorus/src\models\context\DCNv2.py:100: SyntaxWarning: invalid escape sequence '\s'
+  x_{l+1} = \sum_{i=1}^K G_i(x_l)E_i(x_l)+x_l
+vendor/ReChorus/src\models\context\WideDeep.py:7: SyntaxWarning: invalid escape sequence '\&'
+  Wide {\&} Deep Learning for Recommender Systems, Cheng et al. 2016. The 1st workshop on deep learning for recommender systems.
+Namespace(model_name='DeepFM', model_mode='CTR')
+--------------------------------------------- BEGIN: 2026-12-10 15:21:07 ---------------------------------------------
+
+
+==========================================
+
+ Arguments                  | Values      
+
+==========================================
+
+ batch_size                 | 1024       
+
+ data_appendix              | _context101
+
+ dataset                    | ML_1MCTR   
+
+ dropout                    | 0.2        
+
+ early_stop                 | 3          
+
+ emb_size                   | 64         
+
+ epoch                      | 10         
+
+ eval_batch_size            | 8192       
+
+ gpu                        | 0          
+
+ include_item_features      | 1          
+
+ include_situation_features | 1          
+
+ include_user_features      | 0          
+
+ l2                         | 0.0001     
+
+ layers                     | [512,128]  
+
+ loss_n                     | BCE        
+
+ lr                         | 0.001      
+
+ main_metric                | AUC        
+
+ num_neg                    | 0          
+
+ num_workers                | 0          
+
+ optimizer                  | Adam       
+
+ random_seed                | 0          
+
+ save_final_results         | 0          
+
+ test_all                   | 0          
+
+ topk                       | 5,10,20,50 
+
+==========================================
+Device: cuda
+train: 983836 rows, 568761 positive
+dev: 5190 rows, 2651 positive
+test: 5176 rows, 2874 positive
+Save corpus to data\ML_1MCTR\ContextReader_context101.pkl
+#params: 1149140
+DeepFMCTR(
+  (loss_fn): BCELoss()
+  (context_embedding): ModuleDict(
+    (i_genre_c): Embedding(298, 64)
+    (i_title_c): Embedding(3126, 64)
+    (c_day_f): Linear(in_features=1, out_features=64, bias=False)
+    (c_hour_c): Embedding(24, 64)
+    (c_period_c): Embedding(9, 64)
+    (c_weekday_c): Embedding(7, 64)
+    (user_id): Embedding(6035, 64)
+    (item_id): Embedding(3126, 64)
+  )
+  (linear_embedding): ModuleDict(
+    (i_genre_c): Embedding(298, 1)
+    (i_title_c): Embedding(3126, 1)
+    (c_day_f): Linear(in_features=1, out_features=1, bias=False)
+    (c_hour_c): Embedding(24, 1)
+    (c_period_c): Embedding(9, 1)
+    (c_weekday_c): Embedding(7, 1)
+    (user_id): Embedding(6035, 1)
+    (item_id): Embedding(3126, 1)
+  )
+  (deep_layers): MLP_Block(
+    (mlp): Sequential(
+      (0): Linear(in_features=512, out_features=512, bias=True)
+      (1): ReLU()
+      (2): Dropout(p=0.2, inplace=False)
+      (3): Linear(in_features=512, out_features=128, bias=True)
+      (4): ReLU()
+      (5): Dropout(p=0.2, inplace=False)
+      (6): Linear(in_features=128, out_features=1, bias=True)
+    )
+  )
+)
+Verified vectorized train batch against ReChorus collation
+Verified vectorized dev batch against ReChorus collation
+Verified vectorized test batch against ReChorus collation
+Test Before Training: (AUC:0.46449405, LOG_LOSS:2.18988585)
+Optimizer: Adam
+
+Epoch 1  :   0%|                                                            | 0/961 [00:00<?, ?it/s]
+Epoch 1  :  19%|█████████▍                                       | 186/961 [00:01<00:04, 185.32it/s]
+Epoch 1  :  41%|████████████████████                             | 394/961 [00:02<00:02, 198.34it/s]
+Epoch 1  :  63%|██████████████████████████████▉                  | 607/961 [00:03<00:01, 204.91it/s]
+Epoch 1  :  84%|█████████████████████████████████████████▍       | 812/961 [00:04<00:00, 195.64it/s]
+                                                                                                    
+Epoch 1     loss=0.5664 [6.7 s]	dev=(AUC:0.75822941, LOG_LOSS:0.64808190) [0.0 s] *
+
+Epoch 2  :   0%|                                                            | 0/961 [00:00<?, ?it/s]
+Epoch 2  :  18%|████████▊                                        | 174/961 [00:01<00:04, 173.48it/s]
+Epoch 2  :  37%|██████████████████▎                              | 358/961 [00:02<00:03, 179.34it/s]
+Epoch 2  :  57%|████████████████████████████                     | 550/961 [00:03<00:02, 184.87it/s]
+Epoch 2  :  76%|█████████████████████████████████████▍           | 735/961 [00:04<00:01, 184.13it/s]
+Epoch 2  :  96%|██████████████████████████████████████████████▉  | 920/961 [00:05<00:00, 183.91it/s]
+                                                                                                    
+Epoch 2     loss=0.5443 [5.3 s]	dev=(AUC:0.75672099, LOG_LOSS:0.64637655) [0.0 s]
+
+Epoch 3  :   0%|                                                            | 0/961 [00:00<?, ?it/s]
+Epoch 3  :  20%|█████████▌                                       | 188/961 [00:01<00:04, 187.78it/s]
+Epoch 3  :  39%|███████████████████▏                             | 376/961 [00:02<00:03, 184.49it/s]
+Epoch 3  :  58%|████████████████████████████▋                    | 562/961 [00:03<00:02, 184.76it/s]
+Epoch 3  :  81%|███████████████████████████████████████▋         | 778/961 [00:04<00:00, 196.63it/s]
+                                                                                                    
+Epoch 3     loss=0.5385 [5.2 s]	dev=(AUC:0.75934145, LOG_LOSS:0.62239689) [0.0 s] *
+
+Epoch 4  :   0%|                                                            | 0/961 [00:00<?, ?it/s]
+Epoch 4  :  18%|████████▉                                        | 175/961 [00:01<00:04, 174.91it/s]
+Epoch 4  :  40%|███████████████████▋                             | 387/961 [00:02<00:02, 196.35it/s]
+Epoch 4  :  62%|██████████████████████████████▎                  | 594/961 [00:03<00:01, 201.05it/s]
+Epoch 4  :  83%|████████████████████████████████████████▌        | 796/961 [00:04<00:00, 197.88it/s]
+                                                                                                    
+Epoch 4     loss=0.5343 [5.0 s]	dev=(AUC:0.77369111, LOG_LOSS:0.70821691) [0.0 s] *
+
+Epoch 5  :   0%|                                                            | 0/961 [00:00<?, ?it/s]
+Epoch 5  :  18%|████████▊                                        | 174/961 [00:01<00:04, 173.32it/s]
+Epoch 5  :  39%|███████████████████▏                             | 377/961 [00:02<00:03, 190.02it/s]
+Epoch 5  :  59%|████████████████████████████▉                    | 568/961 [00:03<00:02, 185.33it/s]
+Epoch 5  :  78%|██████████████████████████████████████▍          | 754/961 [00:04<00:01, 160.03it/s]
+Epoch 5  :  96%|██████████████████████████████████████████████▊  | 919/961 [00:05<00:00, 141.01it/s]
+                                                                                                    
+Epoch 5     loss=0.5298 [6.3 s]	dev=(AUC:0.76577826, LOG_LOSS:0.68409926) [0.0 s]
+
+Epoch 6  :   0%|                                                            | 0/961 [00:00<?, ?it/s]
+Epoch 6  :  19%|█████████▏                                       | 180/961 [00:01<00:04, 179.82it/s]
+Epoch 6  :  40%|███████████████████▍                             | 382/961 [00:02<00:03, 192.36it/s]
+Epoch 6  :  60%|█████████████████████████████▌                   | 581/961 [00:03<00:01, 194.75it/s]
+Epoch 6  :  81%|███████████████████████████████████████▊         | 781/961 [00:04<00:00, 196.65it/s]
+                                                                                                    
+Epoch 6     loss=0.5261 [5.1 s]	dev=(AUC:0.77811638, LOG_LOSS:0.74807090) [0.0 s] *
+
+Epoch 7  :   0%|                                                            | 0/961 [00:00<?, ?it/s]
+Epoch 7  :  20%|█████████▊                                       | 193/961 [00:01<00:03, 193.00it/s]
+Epoch 7  :  41%|████████████████████                             | 394/961 [00:02<00:02, 197.08it/s]
+Epoch 7  :  62%|██████████████████████████████▏                  | 593/961 [00:03<00:01, 197.81it/s]
+Epoch 7  :  82%|████████████████████████████████████████▎        | 791/961 [00:04<00:00, 195.98it/s]
+                                                                                                    
+Epoch 7     loss=0.5238 [5.0 s]	dev=(AUC:0.76247454, LOG_LOSS:0.59762418) [0.0 s]
+
+Epoch 8  :   0%|                                                            | 0/961 [00:00<?, ?it/s]
+Epoch 8  :  21%|██████████▏                                      | 200/961 [00:01<00:03, 199.76it/s]
+Epoch 8  :  42%|████████████████████▍                            | 400/961 [00:02<00:02, 188.42it/s]
+Epoch 8  :  62%|██████████████████████████████▏                  | 592/961 [00:03<00:01, 189.84it/s]
+Epoch 8  :  84%|█████████████████████████████████████████        | 805/961 [00:04<00:00, 198.61it/s]
+                                                                                                    
+Epoch 8     loss=0.5220 [5.0 s]	dev=(AUC:0.76985120, LOG_LOSS:0.59924126) [0.0 s]
+Early stop at 8 based on dev result.
+
+
+Best Iter(dev)=    6	 dev=(AUC:0.77811638, LOG_LOSS:0.74807090) [43.8 s] 
+Load model from runs/ctr-seed0/ML_1MCTR-DeepFM.pt
+
+
+Dev  After Training: (AUC:0.77811638, LOG_LOSS:0.74807090)
+
+
+Test After Training: (AUC:0.76928620, LOG_LOSS:0.75844371)
+
+
+--------------------------------------------- END: 2026-12-10 15:21:51 ---------------------------------------------

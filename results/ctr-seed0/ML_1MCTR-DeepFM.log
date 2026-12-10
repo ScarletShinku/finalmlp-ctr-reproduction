@@ -1,0 +1,126 @@
+INFO:root:Namespace(model_name='DeepFM', model_mode='CTR')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-10 15:21:07 ---------------------------------------------
+INFO:root:
+
+==========================================
+
+ Arguments                  | Values      
+
+==========================================
+
+ batch_size                 | 1024       
+
+ data_appendix              | _context101
+
+ dataset                    | ML_1MCTR   
+
+ dropout                    | 0.2        
+
+ early_stop                 | 3          
+
+ emb_size                   | 64         
+
+ epoch                      | 10         
+
+ eval_batch_size            | 8192       
+
+ gpu                        | 0          
+
+ include_item_features      | 1          
+
+ include_situation_features | 1          
+
+ include_user_features      | 0          
+
+ l2                         | 0.0001     
+
+ layers                     | [512,128]  
+
+ loss_n                     | BCE        
+
+ lr                         | 0.001      
+
+ main_metric                | AUC        
+
+ num_neg                    | 0          
+
+ num_workers                | 0          
+
+ optimizer                  | Adam       
+
+ random_seed                | 0          
+
+ save_final_results         | 0          
+
+ test_all                   | 0          
+
+ topk                       | 5,10,20,50 
+
+==========================================
+INFO:root:Device: cuda
+INFO:root:train: 983836 rows, 568761 positive
+INFO:root:dev: 5190 rows, 2651 positive
+INFO:root:test: 5176 rows, 2874 positive
+INFO:root:Save corpus to data\ML_1MCTR\ContextReader_context101.pkl
+INFO:root:#params: 1149140
+INFO:root:DeepFMCTR(
+  (loss_fn): BCELoss()
+  (context_embedding): ModuleDict(
+    (i_genre_c): Embedding(298, 64)
+    (i_title_c): Embedding(3126, 64)
+    (c_day_f): Linear(in_features=1, out_features=64, bias=False)
+    (c_hour_c): Embedding(24, 64)
+    (c_period_c): Embedding(9, 64)
+    (c_weekday_c): Embedding(7, 64)
+    (user_id): Embedding(6035, 64)
+    (item_id): Embedding(3126, 64)
+  )
+  (linear_embedding): ModuleDict(
+    (i_genre_c): Embedding(298, 1)
+    (i_title_c): Embedding(3126, 1)
+    (c_day_f): Linear(in_features=1, out_features=1, bias=False)
+    (c_hour_c): Embedding(24, 1)
+    (c_period_c): Embedding(9, 1)
+    (c_weekday_c): Embedding(7, 1)
+    (user_id): Embedding(6035, 1)
+    (item_id): Embedding(3126, 1)
+  )
+  (deep_layers): MLP_Block(
+    (mlp): Sequential(
+      (0): Linear(in_features=512, out_features=512, bias=True)
+      (1): ReLU()
+      (2): Dropout(p=0.2, inplace=False)
+      (3): Linear(in_features=512, out_features=128, bias=True)
+      (4): ReLU()
+      (5): Dropout(p=0.2, inplace=False)
+      (6): Linear(in_features=128, out_features=1, bias=True)
+    )
+  )
+)
+INFO:root:Verified vectorized train batch against ReChorus collation
+INFO:root:Verified vectorized dev batch against ReChorus collation
+INFO:root:Verified vectorized test batch against ReChorus collation
+INFO:root:Test Before Training: (AUC:0.46449405, LOG_LOSS:2.18988585)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.5664 [6.7 s]	dev=(AUC:0.75822941, LOG_LOSS:0.64808190) [0.0 s] *
+INFO:root:Epoch 2     loss=0.5443 [5.3 s]	dev=(AUC:0.75672099, LOG_LOSS:0.64637655) [0.0 s]
+INFO:root:Epoch 3     loss=0.5385 [5.2 s]	dev=(AUC:0.75934145, LOG_LOSS:0.62239689) [0.0 s] *
+INFO:root:Epoch 4     loss=0.5343 [5.0 s]	dev=(AUC:0.77369111, LOG_LOSS:0.70821691) [0.0 s] *
+INFO:root:Epoch 5     loss=0.5298 [6.3 s]	dev=(AUC:0.76577826, LOG_LOSS:0.68409926) [0.0 s]
+INFO:root:Epoch 6     loss=0.5261 [5.1 s]	dev=(AUC:0.77811638, LOG_LOSS:0.74807090) [0.0 s] *
+INFO:root:Epoch 7     loss=0.5238 [5.0 s]	dev=(AUC:0.76247454, LOG_LOSS:0.59762418) [0.0 s]
+INFO:root:Epoch 8     loss=0.5220 [5.0 s]	dev=(AUC:0.76985120, LOG_LOSS:0.59924126) [0.0 s]
+INFO:root:Early stop at 8 based on dev result.
+INFO:root:
+
+Best Iter(dev)=    6	 dev=(AUC:0.77811638, LOG_LOSS:0.74807090) [43.8 s] 
+INFO:root:Load model from runs/ctr-seed0/ML_1MCTR-DeepFM.pt
+INFO:root:
+
+Dev  After Training: (AUC:0.77811638, LOG_LOSS:0.74807090)
+INFO:root:
+
+Test After Training: (AUC:0.76928620, LOG_LOSS:0.75844371)
+INFO:root:
+
+--------------------------------------------- END: 2026-12-10 15:21:51 ---------------------------------------------
